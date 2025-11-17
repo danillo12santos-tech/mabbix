@@ -1,0 +1,1995 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mabbix Tecnologia - Soluções em TI, Cloud e Segurança</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- 0. Variáveis Globais e Reset --- */
+      :root {
+            /* Definimos seu vermelho pelos valores RGB */
+            --color-primary-rgb: 217, 0, 13; 
+
+            /* Versão SÓLIDA (para textos, ícones e bordas) */
+            --color-primary: rgb(var(--color-primary-rgb));
+
+            /* Versão TRANSPARENTE (para fundos) - 85% opaco */
+            --color-primary-bg: rgba(var(--color-primary-rgb), 0.85); 
+
+            /* Versão BEM transparente (para fundos de ícones) */
+            --color-primary-icon-bg: rgba(var(--color-primary-rgb), 0.1);
+
+            --color-dark-1: #121212;  /* Preto/Escuro principal */
+
+            --color-dark-2: #1E2530;  /* Azul-escuro (rodapé) */
+            --color-light-1: #FFFFFF; /* Branco */
+            --color-light-2: #F5F5F5; /* Cinza/Off-white */
+            --color-grey-1: #333333; /* Texto escuro */
+            --color-grey-2: #888888; /* Texto cinza */
+            --color-whatsapp: #25D366;
+            
+            --header-height-total: 130px; /* top-bar (40px) + main-bar (90px) */
+            --header-height-main: 90px;
+            --header-height-top: 40px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-light-1);
+            color: var(--color-grey-1);
+            line-height: 1.6;
+            /* Garante espaço para o header fixo */
+            padding-top: var(--header-height-total); 
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--color-grey-2);
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary-bg);
+            color: var(--color-light-1);
+        }
+        .btn-primary:hover {
+            opacity: 0.85;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-light-1);
+            border: 2px solid var(--color-light-1);
+        }
+        .btn-secondary:hover {
+            background: var(--color-light-1);
+            color: var(--color-dark-1);
+        }
+
+        /* --- 1. Header (Fixo) --- */
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 1.1 Top Bar */
+        .top-bar {
+            background-color: var(--color-primary-bg);
+            color: var(--color-light-1);
+            height: var(--header-height-top);
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            font-size: 0.6rem;
+        }
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .top-bar-left span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .btn-top-bar {
+            padding: 5px 15px;
+            border: 1px solid var(--color-light-1);
+            border-radius: 4px;
+            font-size: 0.6rem;
+            color: var(--color-light-1);
+        }
+        .btn-top-bar:hover {
+            background-color: var(--color-light-1);
+            color: var(--color-primary);
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        .social-icons a {
+            color: var(--color-light-1);
+            font-size: 1rem;
+        }
+
+        /* 1.2 Main Bar */
+        .main-bar {
+            background-color: var(--color-dark-1);
+            height: var(--header-height-main);
+        }
+        .main-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        .logo img {
+            height: 45px; /* Altura da logo */
+            border-radius: 15%; /* Adiciona borda arredondada */
+            object-fit: cover; /* Garante que a imagem preencha o círculo */
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-menu li a {
+            color: var(--color-light-1);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+        .nav-menu li a:hover {
+            border-bottom-color: var(--color-primary);
+        }
+
+       /* 1.3 Mobile Header */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-light-1);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        .mobile-menu {
+            /* MUDANÇA PRINCIPAL: DEIXA DE SER TELA CHEIA */
+            position: fixed;
+            top: 0;
+            right: 0; /* Começa na direita */
+            width: 80%; /* Ocupa 80% da tela */
+            max-width: 320px; /* Limite máximo */
+            height: 100vh; /* Altura total */
+
+/* EFEITO FOSCO ESCURO (NOVO) */            
+ background: rgba(20, 20, 20, 0.65); /* Fundo escuro com 85% de opacidade */            
+ backdrop-filter: blur(10px); /* O efeito fosco */            
+ -webkit-backdrop-filter: blur(10px); /* Para Safari */
+
+            z-index: 1001; /* Acima de tudo */
+            
+            /* LÓGICA DA ANIMAÇÃO */
+            transform: translateX(100%); /* Começa escondido (100% para a direita) */
+            transition: transform 0.4s ease-in-out;
+            
+            /* Layout interno */
+            display: flex;
+            flex-direction: column;
+        }
+        .mobile-menu.active {
+            transform: translateX(0); /* Posição final (visível) */
+        }
+        
+        /* NOVO: Estilos para o cabeçalho do menu (botão X) */
+        .mobile-menu-header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 15px 25px;
+            height: var(--header-height-main); /* Alinha altura com header */
+            align-items: center;
+        }
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            color: var(--color-light-1);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* AJUSTADO: Alinha itens à esquerda */
+        .mobile-menu ul {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* Alinha à esquerda */
+            gap: 30px;
+            padding: 20px 40px 30px; /* Padding interno */
+            flex-grow: 1; /* Empurra os ícones sociais para baixo */
+        }
+        .mobile-menu ul li {
+            width: 100%; /* Faz itens ocuparem a largura */
+        }
+        .mobile-menu ul li a {
+            color: var(--color-light-1);
+            font-size: 1.0rem;
+            font-weight: 600;
+        }
+        .mobile-menu ul .btn-mobile {
+            margin-top: 20px;
+            background-color: var(--color-primary-bg);
+            color: var(--color-light-1);
+            font-size: 0.8rem;
+            width: 100%;
+            max-width: 100%; /* Garante que o botão ocupe 100% */
+        }
+
+/* NOVO: Estilos para os ícones sociais dentro da lista */
+        .mobile-socials-li {
+            display: flex;
+            justify-content: flex-start; /* Centraliza os ícones */
+            align-items: center;
+            gap: 40px; /* <--- MUDE ESTE VALOR */
+            width: 100%; /* Ocupa a largura toda */
+            margin-top: 20px; /* Espaço acima dos ícones */
+        }
+
+        /* NOVO: Estilos para os ícones sociais no rodapé do menu */
+        .mobile-socials {
+            display: flex;
+            gap: 30px;
+            padding: 30px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-socials a {
+            color: var(--color-light-1);
+            font-size: 1.5rem;
+        }
+        
+        /* NOVO: Estilo para o Overlay */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000; /* Abaixo do menu */
+        }
+        .menu-overlay.active {
+            display: block;
+        }
+
+
+        /* --- 2. Seção Hero --- */
+        .hero {
+            position: relative;
+            height: calc(100vh - var(--header-height-total)); /* Altura total - header */
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            padding: 0; /* Remove padding da section */
+            color: var(--color-light-1);
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.ibb.co/3yGpMjF7/2-imagem-header.jpg') no-repeat center center/cover;
+            z-index: 1;
+        }
+        /* Filtro escuro sobre a imagem */
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content {
+            /* Efeito Glassmorphism */
+background: rgba(255, 255, 255, 0.15); /* Tom branco com 15% de opacidade */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+      /* --- ADICIONE ESTAS 2 LINHAS --- */           
+  animation: heroFadeSlideUp 0.8s ease-out 0.2s forwards;        
+     opacity: 0; /* Começa invisível */    
+     }
+        .hero-content p {
+            font-size: 1.1rem;
+            margin: 20px 0 30px;
+            color: var(--color-light-2);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap; /* Para mobile */
+        }
+
+        /* --- 3. Seção "Sobre a Mabbix" --- */
+        .about {
+            background-color: var(--color-dark-2);
+            color: var(--color-light-1);
+        }
+        .about h2, .about .subtitle {
+            color: var(--color-light-1);
+        }
+        .about .subtitle {
+            color: var(--color-grey-2);
+        }
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .stat-card {
+            background-color: var(--color-light-1);
+            color: var(--color-grey-1);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+        .stat-card h3 {
+            font-size: 2.2rem;
+            color: var(--color-dark-1);
+            margin-bottom: 5px;
+        }
+        .stat-card p {
+            font-size: 1rem;
+            color: var(--color-grey-2);
+        }
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--color-light-2);
+        }
+
+        /* --- 4. Seção "Nossos Serviços" --- */
+        .services {
+            background-color: var(--color-light-2);
+        }
+        .services h2 {
+            color: var(--color-grey-1);
+        }
+        
+        /* Carrossel no Desktop (Grid) */
+        .service-carousel-wrapper {
+            position: relative;
+        }
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .service-card {
+            background-color: var(--color-light-1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .service-card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card-content h3 {
+            font-size: 1.3rem;
+            color: var(--color-dark-1);
+            margin-bottom: 10px;
+        }
+        .service-card-content p {
+            font-size: 0.95rem;
+            color: var(--color-grey-2);
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+        .service-card-content a {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+        .service-card-content a i {
+            margin-left: 5px;
+            transition: margin-left 0.3s ease;
+        }
+        .service-card-content a:hover i {
+            margin-left: 10px;
+        }
+
+        /* --- 5. Seção "Soluções Detalhadas" --- */
+        .solutions {
+            background-color: var(--color-dark-1);
+            color: var(--color-light-1);
+        }
+        .solutions h2, .solutions .subtitle {
+            color: var(--color-light-1);
+        }
+        .solutions .subtitle {
+            color: var(--color-grey-2);
+        }
+        
+        .tabs-container {
+            width: 100%;
+            background-color: var(--color-dark-1);
+            z-index: 998;
+            padding: 10px 0;
+        }
+        /* JS vai adicionar .sticky */
+        .tabs-container.sticky {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            background-color: var(--color-dark-2);
+            padding: 10px;
+            border-radius: 12px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            color: var(--color-light-1);
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tab-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .tab-btn.active {
+            background-color: var(--color-primary-bg);
+            color: var(--color-light-1);
+        }
+        
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            background-color: var(--color-light-1);
+            padding: 30px;
+            border-radius: 12px;
+        }
+        .solution-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background-color: var(--color-light-2);
+            border-radius: 8px;
+        }
+        .solution-card i {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-top: 5px;
+        }
+        .solution-card div {
+            color: var(--color-grey-1);
+        }
+        .solution-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .solution-card p {
+            font-size: 0.9rem;
+            color: var(--color-grey-2);
+        }
+
+        /* --- 6. Seção "Por que escolher a Mabbix?" --- */
+        .why-choose-us {
+            background-color: var(--color-light-1);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .why-text h2 {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .why-text ul {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .why-text li {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .why-text .icon {
+            font-size: 1.2rem;
+            color: var(--color-primary-bg);
+            background-color: rgba(217, 0, 13, 0.1);
+            padding: 10px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .why-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--color-dark-1);
+        }
+        .why-text p {
+            color: var(--color-grey-2);
+            font-size: 0.95rem;
+        }
+        .why-image img {
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            /* Efeito de cor neon da imagem */
+            filter: brightness(1.1);
+        }
+
+        /* --- 7. Seção Prova Social (Clientes) --- */
+        .social-proof {
+            background-color: var(--color-light-2);
+            padding: 60px 0;
+        }
+        .social-proof h2 {
+            margin-bottom: 40px;
+        }
+        .logo-carousel {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            /* Gradiente nas laterais para sumir */
+            mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+        }
+        .logo-track {
+            display: flex;
+            /* 6 logos * 2 sets = 12 logos. 200px de largura cada */
+            width: calc(200px * 12); 
+            animation: scroll 20s linear infinite;
+        }
+        .logo-track img {
+            width: 200px;
+            padding: 0 10px;
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+        .logo-track:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        /* Animação do carrossel */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } /* Move metade do track */
+        }
+       
+
+
+        /* --- 8. Seção "Entre em Contato" --- */
+        .contact {
+            background-color: var(--color-light-1);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .contact-info h2 {
+            text-align: left;
+        }
+        .contact-info p {
+            font-size: 1.1rem;
+            color: var(--color-grey-2);
+            margin-bottom: 30px;
+        }
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .contact-list li a {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-dark-1);
+        }
+        .contact-icon {
+            background-color: rgba(217, 0, 13, 0.1);
+            color: var(--color-primary-bg);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+        .contact-list li a:hover .contact-icon {
+            background-color: var(--color-primary-bg);
+            color: var(--color-light-1);
+        }
+        
+        /* Placeholder para o formulário (pode ser adicionado aqui) */
+        .contact-form {
+            background: var(--color-light-2);
+            padding: 40px;
+            border-radius: 12px;
+        }
+        .contact-form h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        /* ... Estilos do formulário ... */
+
+        
+        /* --- 9. Rodapé (Footer) --- */
+        .main-footer {
+            background-color: var(--color-dark-2);
+            color: var(--color-grey-2);
+            padding: 60px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col img {
+            height: 40px;
+            margin-bottom: 20px;
+        }
+        .footer-col p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            max-width: 300px;
+        }
+        .footer-col .social-icons a {
+            color: var(--color-grey-2);
+            font-size: 1.2rem;
+        }
+        .footer-col .social-icons a:hover {
+            color: var(--color-light-1);
+        }
+        .footer-col h4 {
+            color: var(--color-light-1);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        .footer-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-col ul a {
+            font-size: 0.95rem;
+            color: var(--color-grey-2);
+        }
+        .footer-col ul a:hover {
+            color: var(--color-light-1);
+        }
+        .footer-col ul i {
+            margin-right: 8px;
+            width: 15px;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        .footer-bottom div a {
+            margin-left: 20px;
+        }
+        .footer-bottom div a:hover {
+            color: var(--color-light-1);
+        }
+
+
+      /* --- 10. Barra de Contato Flutuante --- */
+.sticky-contact-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    
+    /* --- AQUI ESTÁ A NOVA CORREÇÃO DIAGONAL --- */
+    background-image: linear-gradient(
+        115deg, /* Mantemos o ângulo da divisa */
+        
+        /* Lado Esquerdo: Um vermelho claro SÓLIDO. */
+ /* Ex: #E63946 (um tom mais claro e vibrante) */ 
+#E63946 38%, 
+        
+        /* Lado Direito: O vermelho principal da sua logo */
+        var(--color-primary) 38%
+    );
+    /* --- FIM DA NOVA CORREÇÃO --- */
+
+    color: var(--color-light-1);
+    z-index: 900;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* Novo: Prepara a coluna do WhatsApp para centralizar o botão */
+.contact-bar-item.whatsapp-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Remove qualquer cor de fundo da coluna */
+    background-color: transparent !important; 
+}
+
+
+
+  
+        /* JS vai adicionar .hidden */
+        .sticky-contact-bar.hidden {
+            transform: translateY(100%);
+        }
+        .sticky-contact-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            height: 60px;
+            padding: 0;
+        }
+        .contact-bar-item {
+            flex: 1;
+position: relative; /* <-- ADICIONE ESTA LINHA */
+overflow: hidden; /* <-- ADICIONE ESTA LINHA */
+        }
+/* Cria a barra vertical após o "Fale com a gente" */
+.contact-bar-item.text-only::after {
+    content: '';
+    display: block;
+    width: 4px; /* Largura da barra */
+
+/* Efeito de luz diagonal para os botões da barra */
+.contact-bar-item:not(.whatsapp-btn)::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 200%;
+    height: 200%;
+
+    /* O gradiente que cria o efeito */
+    background-image: linear-gradient(
+        115deg, /* O ângulo da linha */
+        
+        /* O lado "mais claro" (branco com 15% de opacidade) */
+        rgba(255, 255, 255, 0.15) 49.5%, 
+        
+        /* A linha (branco com 35% de opacidade) */
+        rgba(255, 255, 255, 0.35) 50%,   
+        
+        /* O lado direito (transparente) */
+        transparent 50.5%                 
+    );
+
+    z-index: 0; /* Fica atrás do texto (Passo 2) */
+}
+
+    
+    /* Altura da barra (não vai encostar nas bordas) */
+    height: 30px; /* Ajuste este valor como preferir */
+    
+    /* Cor da barra (branco com 25% de opacidade) */
+    background-color: rgba(255, 255, 255, 0.25); 
+
+    /* Posicionamento */
+    position: absolute;
+    right: 0; /* Coloca no lado direito do item */
+    top: 50%; /* Centraliza verticalmente */
+    transform: translateY(-50%); /* Ajuste fino da centralização */
+}
+
+        .contact-bar-item a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-light-1);
+position: relative; /* <-- ADICIONE ESTA LINHA */     
+        z-index: 1; /* <-- ADICIONE ESTA LINHA */
+        }
+        .contact-bar-item a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+     .contact-bar-item.whatsapp-btn a {
+            background-color: var(--color-whatsapp);
+            color: var(--color-light-1);
+
+            /* --- Propriedades corrigidas e movidas para dentro --- */
+            height: auto; /* Remove a altura de 100% */
+            padding: 8px 55px; /* Define o tamanho do botão */
+            border-radius: 30px; /* Arredonda os cantos */
+        }
+        .contact-bar-item.whatsapp-btn a:hover {
+            opacity: 0.9;
+        }
+
+        /* Esconde a quebra de linha do "Fale com a gente" no desktop */
+.contact-bar-item.text-only a br {
+    display: none;
+}
+/* --- 10.5. Animação do Hero (Page Load) --- */
+        @keyframes heroFadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+/* --- 11. Efeitos de Animação (Scroll Reveal) --- */
+        
+        /*          * 1. Estado "ANTES" (Padrão): Escondido e movido 
+         */
+        .reveal-on-scroll {
+            opacity: 0;
+            /* Efeito padrão: surgir de baixo */
+            transform: translateY(30px); 
+            
+            /* Duração da animação */
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform; /* Otimização */
+        }
+
+        /* Efeito específico: surgir da direita */
+        .reveal-on-scroll.reveal-from-right {
+            /* Sobrescreve o transform: */
+            transform: translateX(50px);
+        }
+
+        /*          * 2. Estado "DEPOIS" (Visível): JS vai adicionar esta classe 
+         */
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0); /* Volta à posição 0 */
+        }
+        
+        /* O 'transform' de 'reveal-from-right' também precisa voltar a 0 */
+        .reveal-on-scroll.reveal-from-right.is-visible {
+            transform: translateX(0);
+        }
+
+        
+        /* --- 11. Media Queries (Responsividade) --- */
+
+        /* Tablets e Telas Menores (<= 992px) */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.4rem; }
+            h2 { font-size: 2rem; }
+
+            .service-cards {
+                grid-template-columns: 1fr 1fr; /* 2 colunas */
+            }
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            .why-image {
+                order: -1; /* Imagem vai para cima */
+                margin-bottom: 30px;
+            }
+            .why-text h2 {
+                text-align: center;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            /* Coluna 1 do footer ocupa linha inteira */
+            .footer-grid .footer-col:first-child {
+                grid-column: 1 / -1;
+            }
+        }
+        
+        /* Celulares (<= 768px) */
+        @media (max-width: 768px) {
+            :root {
+                --header-height-total: 120px; /* 40px + 80px */
+                --header-height-main: 80px;
+            }
+            
+            body {
+                padding-top: var(--header-height-total);
+            }
+            
+            section { padding: 60px 0; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            
+            /* Header Mobile */
+            .top-bar-left .desktop-only { display: none; }
+            .top-bar-right .btn-top-bar { display: none; }
+            .top-bar-left { flex: 1; justify-content: flex-start; }
+            .top-bar-left span { font-size: 0.75rem; }
+            .top-bar-right { flex-basis: 50px; } /* Espaço para ícones sociais */
+
+            .main-bar { height: var(--header-height-main); }
+            .nav-menu { display: none; }
+            .hamburger { display: block; }
+
+
+
+            /* --- ADICIONE ESTE BLOCO ABAIXO --- */
+            .hero-bg {
+                background-image: url('https://i.ibb.co/ksY0cBtT/2-imagem-header-Copia.jpg');
+            }
+            /* --- FIM DO BLOCO NOVO --- */
+            
+            .hero {
+                height: calc(100vh - var(--header-height-total));
+
+
+
+            
+            
+            
+            .hero {
+                height: calc(100vh - var(--header-height-total));
+                min-height: 500px;
+            }
+            .hero-content {
+                padding: 30px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+
+            /* Carrossel de Serviços Mobile */
+            .service-cards {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding: 10px; /* Peek effect */
+                gap: 15px;
+                /* Remove grid-template-columns */
+                grid-template-columns: none; 
+            }
+            .service-cards::-webkit-scrollbar { display: none; }
+            .service-cards { -ms-overflow-style: none; scrollbar-width: none; }
+            
+            .service-card {
+                flex: 0 0 85%; /* Mostra 85% e um pedaço do próximo */
+                scroll-snap-align: center;
+            }
+
+            /* Abas de Soluções Mobile */
+            .tabs-container {
+                overflow-x: auto;
+            }
+            .tabs {
+                justify-content: flex-start;
+                min-width: 600px; /* Força a rolagem */
+                padding: 10px;
+            }
+            .solution-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .social-proof h2 { font-size: 1.6rem; }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .footer-bottom div {
+                display: flex;
+                gap: 20px;
+            }
+            .footer-bottom div a { margin-left: 0; }
+
+           /* Barra de Contato Mobile */
+            .contact-bar-item a span {
+                /* MOSTRA o texto e formata */
+                display: inline; 
+                font-size: 0.8rem;
+                font-weight: 600;
+                line-height: 1.2; /* Garante alinhamento para Suporte/WhatsApp */
+            }
+
+            .contact-bar-item a i {
+                font-size: 1.4rem;
+            }
+
+        
+
+           
+            .contact-bar-item.text-only a {
+                /* Centraliza o texto verticalmente */
+                padding-top: 5px;
+                padding-bottom: 5px;
+            }
+/* Faz a quebra de linha reaparecer no mobile */
+            .contact-bar-item.text-only a br {
+                display: initial;
+            }
+
+            /* --- FIM DO NOVO BLOCO --- */
+
+         
+
+            }
+            .contact-bar-item a i {
+                font-size: 1.4rem;
+            }
+/* Ajusta o padding do botão WhatsApp no mobile */
+            .contact-bar-item.whatsapp-btn a {
+                padding: 8px 12px;
+            }
+
+        }
+    </style>
+</head>
+<body>
+<div class="menu-overlay" id="menu-overlay"></div>
+
+    <header class="sticky-header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <span><i class="fas fa-envelope"></i> marcos.lopo@mabbix.com.br</span>
+                    <span class="desktop-only"><i class="fas fa-clock"></i> Segunda à Sexta-feira (09h - 18h)</span>
+                </div>
+                <div class="top-bar-right">
+                    <a href="#" class="btn btn-top-bar desktop-only">Portal do Cliente</a>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/mabbixsolucoes" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/mabbixsolucoes/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-bar">
+            <div class="container">
+                <a href="#home" class="logo">
+                    <img src="https://i.ibb.co/7tNWf0G6/1.jpg" alt="Mabbix Logo">
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#solucoes">Soluções</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+                <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+    </nav>
+    </header>
+
+        <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fechar menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul>
+            <li><a href="#sobre" class="mobile-link">Sobre</a></li>
+            <li><a href="#servicos" class="mobile-link">Serviços</a></li>
+            <li><a href="#solucoes" class="mobile-link">Soluções</a></li>
+            <li><a href="#contato" class="mobile-link">Contato</a></li>
+            <li><a href="#" class="btn btn-mobile">Portal do Cliente</a></li>
+        
+        <li class="mobile-socials-li">
+            <a href="https://www.facebook.com/mabbixsolucoes" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/mabbixsolucoes/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+</li>
+</ul>
+        </div>
+
+
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="hero-bg"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Transforme sua empresa com a MABBIX</h1>
+                    <p>Soluções completas em infraestrutura de TI, segurança, cloud, backup e disaster recovery para garantir a continuidade do seu negócio.</p>
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/5562996060528" target="_blank" class="btn btn-primary">Fale com um Especialista</a>
+                        <a href="#contato" class="btn btn-secondary">Solicite uma Proposta</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="sobre">
+            <div class="container">
+                <h2>Sobre a MABBIX</h2>
+                <p class="subtitle">Sua parceria confiável em T.I</p>
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>10+</h3>
+                        <p>Anos de Experiência</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-headset"></i>
+                        <h3>200+</h3>
+                        <p>Clientes Atendidos</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-server"></i>
+                        <h3>150+</h3>
+                        <p>Projetos Entregues</p>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <p>A Mabbix Tecnologia é especialista em fornecer infraestrutura de TI robusta sob demanda. Reduzimos custos operacionais e liberamos sua equipe para focar no que realmente importa, garantindo disponibilidade, segurança e desempenho contínuo para sua empresa.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="servicos">
+            <div class="container">
+                <h2>Nossos Serviços</h2>
+                <p class="subtitle">Soluções completas para transformar a TI da sua empresa.</p>
+                
+                <div class="service-carousel-wrapper">
+                    <div class="service-cards" id="service-cards">
+<div class="service-card">
+                            <img src="https://i.ibb.co/2YkT2sjq/imagem-header.jpg" alt="Servidor em Nuvem">
+                            <div class="service-card-content">
+                                <h3>Servidor em Nuvem</h3>
+                                <p>Fazemos soluções de cloud personalizada baseado na necessidade com integração do ambiente local com nuvem com backup em nuvem e monitoramento completo incluso.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                                              
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/WhpGk1X/2-1-backup-em-nuvem.jpg" alt="Backup em Nuvem">
+                            <div class="service-card-content">
+                                <h3>Backup em Nuvem</h3>
+                                <p>Proteja seus arquivos contra perda de dados com backups automatizados, criptografados e seguros na nuvem.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/s92xXxpQ/2-2-Desaster-recovery.jpg" alt="Disaster Recovery">
+                            <div class="service-card-content">
+                                <h3>Disaster Recovery</h3>
+                                <p>Minimize o impacto de imprevistos e restaure suas operações rapidamente com um plano de recuperação de desastres.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/fYRWdH8T/2-3-next-cloud.jpg" alt="Nextcloud">
+                            <div class="service-card-content">
+                                <h3>Nextcloud</h3>
+                                <p>Sua nuvem privada para armazenamento e colaboração, com total controle e segurança dos seus dados.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/M5G1RXtD/2-4-suporte-e-infraestrutura.jpg" alt="Suporte em Infraestrutura">
+                            <div class="service-card-content">
+                                <h3>Suporte em Infraestrutura</h3>
+                                <p>Garantimos a disponibilidade, segurança e desempenho dos elementos fundamentais de TI da sua empresa.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/cSdvZzq6/5-help-desk.jpg" alt="HelpDesk">
+                            <div class="service-card-content">
+                                <h3>HelpDesk</h3>
+                                <p>Suporte técnico ágil e proativo com acesso remoto para reduzir o tempo de inatividade e melhorar a eficiência.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/fz2SD5TP/2-6-Suporte-mikrotik.jpg" alt="Suporte Mikrotik">
+                            <div class="service-card-content">
+                                <h3>Suporte Mikrotik</h3>
+                                <p>Consultoria especializada em Load-balance, Failover, Firewall, VPNs e otimização de redes wireless.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/tpFZvfMJ/2-7-hotspot-wifi.jpg" alt="Hotspot Wi-Fi">
+                            <div class="service-card-content">
+                                <h3>Hotspot Wi-Fi</h3>
+                                <p>Transforme sua rede Wi-Fi em uma ferramenta de marketing digital, capturando dados e fidelizando clientes.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/rKPRbgY5/2-8-unifi.jpg" alt="Unifi">
+                            <div class="service-card-content">
+                                <h3>Unifi</h3>
+                                <p>Gerenciamento centralizado de redes Wi-Fi de alta densidade para ambientes com grande volume de conexões.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/XrCHJBmb/2-9-controle-de-acesso-a-internet.jpg" alt="Controle de acesso à Internet">
+                            <div class="service-card-content">
+                                <h3>Controle de Acesso</h3>
+                                <p>Bloqueie sites impróprios e gerencie o acesso à internet para aumentar a produtividade da sua equipe.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://i.ibb.co/twZXSnCc/2-10-monitoramento-ti.jpg" alt="Monitoramento TI">
+                            <div class="service-card-content">
+                                <h3>Monitoramento TI</h3>
+                                <p>Gestão de ativos e alertas em tempo real (via Zabbix) para garantir a disponibilidade dos seus sistemas e links.</p>
+                                <a href="https://wa.me/5562996060528" target="_blank">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+     <section class="solutions" id="solucoes">
+            <div class="container">
+                <h2>Soluções Detalhadas</h2>
+                <p class="subtitle">Conheça em detalhes nosso portfolio completo de serviços.</p>
+
+                <div class="tabs-container" id="tabs-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="cloud">Cloud</button>
+                        <button class="tab-btn" data-tab="infra">Infraestrutura</button>
+                        <button class="tab-btn" data-tab="seguranca">Segurança</button>
+                        <button class="tab-btn" data-tab="suporte">Suporte</button>
+                    </div>
+                </div>
+
+                <div class="tab-content">
+                    
+                                        <div class="tab-panel active" id="tab-cloud">
+                        <div class="solution-grid">
+                            <div class="solution-card">
+                                <i class="fas fa-server"></i>
+                                <div>
+                                    <h4>Servidor Virtual Dinâmico</h4>
+                                    <p>Hospedagem de aplicações, arquivos e dados com infraestrutura robusta sob demanda.</p>
+                                </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-database"></i>
+                                <div>
+                                    <h4>Datacenter Nacional</h4>
+                                    <p>Servidores 100% nacionais, garantindo mais segurança, velocidade e cobrança em Reais.</p>
+                                </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-hdd"></i>
+                                <div>
+                                    <h4>Processamento SSD</h4>
+                                    <p>Alto desempenho para seus projetos online, sem lentidão de HDs obsoletos.</p>
+                                </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-folder-open"></i>
+                                <div>
+                                    <h4>Nextcloud</h4>
+                                    <p>Sua nuvem privada para colaboração e compartilhamento de arquivos com total controle e segurança.</p>
+                                </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-satellite-dish"></i>
+                                <div>
+                                    <h4>Redundância de Internet</h4>
+                                    <p>Múltiplos links de internet (incluindo Starlink) para garantir conectividade contínua.</p>
+                                </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <div>
+                                    <h4>Estrutura Escalável</h4>
+                                    <p>Provisionamento instantâneo de capacidade e ampliação sem interrupção do serviço.</p>
+                                </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-bolt"></i>
+                                <div>
+                                    <h4>Redundância de Hardware e Energia</h4>
+                                    <p>Geradores, Nobreaks e climatização redundante para garantir operação 24/7.</p>
+                                </div>
+                            </div>
+             </div>
+                    </div>
+                    
+                                        <div class="tab-panel" id="tab-infra">
+                        <div class="solution-grid">
+                            <div class="solution-card">
+                                <i class="fas fa-cogs"></i>
+                                <div>
+                        <h4>Virtualização (Vmware/Hyper-V)</h4>
+                                    <p>Otimização de recursos, redução de custos e facilidade na administração de múltiplos ambientes virtuais.</p>
+                                </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-wifi"></i>
+                                <div>
+                                    <h4>Hotspot Wi-Fi Marketing</h4>
+                                    <p>Ponto de acesso Wi-Fi para clientes com cadastro personalizado e captura de dados para marketing.</p>
+                     </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-network-wired"></i>
+                                <div>
+                                    <h4>Gerenciamento Unifi</h4>
+                                    <p>Gestão centralizada de equipamentos Ubiquiti para redes de alta densidade (coworkings, eventos).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                      <div class="tab-panel" id="tab-seguranca">
+                        <div class="solution-grid">
+                            <div class="solution-card">
+                                <i class="fas fa-lock"></i>
+                                <div>
+                                    <h4>Controle de Acesso à Internet</h4>
+                                    <p>Bloqueio de sites impróprios (redes sociais, pornografia, compras) para focar na produtividade.</p>
+                                </div>
+                       </div>
+                            <div class="solution-card">
+                                <i class="fas fa-user-shield"></i>
+                                <div>
+                                    <h4>Proteção Bitdefender</h4>
+                                <p>Solução de antivírus e segurança que funciona silenciosamente sem causar lentidão.</p>
+                                </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-shield-halved"></i>
+                                <div>
+                                    <h4>Firewall Mikrotik</h4>
+                                    <p>Proteção robusta contra ataques e invasões, configurada por especialistas.</p>
+                                </div>
+                            </div>
+                            <div class="solution-card">
+                                <i class="fas fa-user-secret"></i>
+                                <div>
+                                    <h4>VPN (Conexão Externa)</h4>
+                               <p>Conexão segura para acesso remoto e interligação de filiais com total privacidade.</p>
+                                </div>
+                  </div>
+                            <div class="solution-card">
+                                <i class="fas fa-file-invoice"></i>
+                            <div>
+                                    <h4>Backup Seguro</h4>
+                                    <p>Criptografia de dados para proteger a privacidade e segurança dos seus arquivos na nuvem.</p>
+                                </div>
+                  </div>
+                            <div class="solution-card">
+                                <i class="fas fa-shield-virus"></i>
+                                <div>
+                                    <h4>Proteção Ransomware</h4>
+                              <p>Recursos de segurança no Nextcloud para proteção contra força bruta e ransomware.</p>
+                                </div>
+                            </div>
+
+                                                        <div class="solution-card">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div>
+                                    <h4>Backup em Nuvem</h4>
+                                <p>Proteção contra perda de dados com rotinas automatizadas, criptografadas e monitoradas.</p>
+                                </div>
+                            </div>
+                      <div class="solution-card">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <h4>Disaster Recovery</h4>
+                              <p>Plano de recuperação de desastres para restaurar sua infraestrutura após eventos adversos.</p>
+                                </div>
+                            </div>
+                     </div>
+                    </div>
+
+                                        <div class="tab-panel" id="tab-suporte">
+                        <div class="solution-grid">
+                            <div class="solution-card">
+                         <i class="fas fa-headset"></i>
+                                <div>
+                            <h4>HelpDesk Proativo</h4>
+                            <p>Plataforma de gestão remota (RMM) para agir proativamente, reduzindo tempo de inatividade.</p>
+                                </div>
+                            </div>
+                      <div class="solution-card">
+                                <i class="fas fa-desktop"></i>
+                                <div>
+                                    <h4>Acesso Remoto Avançado</h4>
+                               <p>Acesso a CMD, arquivos e processos sem interromper o usuário, além de acesso à tela.</p>
+                                </div>
+                            </div>
+                         <div class="solution-card">
+                            <i class="fas fa-tasks"></i>
+                       <div>
+                            <h4>Monitoramento 24/7 (Zabbix)</h4>
+                                    <p>Monitoramento de links e ativos com alertas por ligação e WhatsApp para nossa equipe.</p>
+                                </div>
+                            </div>
+      <div class="solution-card">
+                                <i class="fas fa-broadcast-tower"></i>
+                                <div>
+                         <h4>Suporte Especializado Mikrotik</h4>
+                                    <p>Consultoria empresarial para configuração de Load-balance, Failover, QoS e Redes Mesh.</p>
+                        </div>
+                      </div>
+                            <div class="solution-card">
+                        <i class="fab fa-windows"></i>
+                                <div>
+                                    <h4>Gerenciamento de Atualizações</h4>
+                               <p>Gestão centralizada de atualizações do Windows e execução remota de scripts.</p>
+        </div>
+                            </div>
+                          <div class="solution-card">
+                                <i class="fas fa-chart-line"></i>
+                                <div>
+                        <h4>Relatórios e Insumos</h4>
+                             <p>Dados coletados do ambiente para fornecer insumos importantes para a tomada de decisão.</p>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        
+        <section class="why-choose-us" id="porque">
+            <div class="container">
+                <div class="why-grid">
+                    <div class="why-text">
+                        <h2>Por que escolher a Mabbix?</h2>
+                        <ul>
+                            <li>
+                                <div class="icon"><i class="fas fa-check"></i></div>
+                                <div>
+                                    <h4>Experiência Comprovada</h4>
+                                    <p>Mais de 10 anos de mercado, com foco em infraestrutura de TI, backup e recuperação de desastres.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon"><i class="fas fa-headset"></i></div>
+                                <div>
+                                    <h4>Suporte Proativo</h4>
+                                    <p>Não esperamos o problema acontecer. Monitoramos seus ativos 24/7 com alertas em tempo real para nossa equipe.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon"><i class="fas fa-dollar-sign"></i></div>
+                                <div>
+                                    <h4>Redução de Custos</h4>
+                                    <p>Elimine grandes investimentos em infraestrutura local. Use nossa nuvem nacional com cobrança em Reais.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon"><i class="fas fa-lightbulb"></i></div>
+                                <div>
+                                    <h4>Soluções Sob Demanda</h4>
+                                    <p>Desde o suporte a redes Mikrotik até a implementação de nuvens privadas com Nextcloud, temos a solução certa.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="why-image">
+                        <img src="https://i.ibb.co/gMQ7gVWC/mabbix.jpg" alt="Equipe Mabbix em Datacenter">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="social-proof" id="clientes">
+            <div class="container">
+                <h2>Nossos Clientes</h2>
+                <div class="logo-carousel">
+                    <div class="logo-track">
+                        <img src="https://i.ibb.co/WNKncMz8/3-19.png" alt="Logo Cliente">
+                        <img src="https://i.ibb.co/MxH2PJY8/3-26.png" alt="Logo Cliente">
+                        <img src="https://i.ibb.co/PZHXPH3p/3-29.png" alt="Logo Cliente">
+                        <img src="https://i.ibb.co/FbH15Q3z/3-aprovec.png" alt="Logo Cliente Aprovec">
+                        <img src="https://i.ibb.co/NQXyXTW/3-jeriv.png" alt="Logo Cliente Jeriva">
+                        <img src="https://i.ibb.co/nNRhZpW9/3-leinertex.png" alt="Logo Cliente Leinertex">
+                        <img src="https://i.ibb.co/WNKncMz8/3-19.png" alt="Logo Cliente">
+                        <img src="https://i.ibb.co/MxH2PJY8/3-26.png" alt="Logo Cliente">
+                        <img src="https://i.ibb.co/PZHXPH3p/3-29.png" alt="Logo Cliente">
+                        <img src="https://i.ibb.co/FbH15Q3z/3-aprovec.png" alt="Logo Cliente Aprovec">
+                        <img src="https://i.ibb.co/NQXyXTW/3-jeriv.png" alt="Logo Cliente Jeriva">
+                        <img src="https://i.ibb.co/nNRhZpW9/3-leinertex.png" alt="Logo Cliente Leinertex">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contato">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Entre em Contato</h2>
+                        <p>Estamos prontos para ajudar sua empresa a transformar sua TI. Fale com um de nossos especialistas.</p>
+                        <ul class="contact-list">
+                            <li>
+                                <a href="tel:+5562996060528" title="Ligar">
+                                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                                    <span>+55 (62) 9 9606-0528</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://wa.me/5562996060528" target="_blank" title="Falar no WhatsApp">
+                                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                                    <span> (WhatsApp)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mailto:marcos.lopo@mabbix.com.br" title="Enviar E-mail">
+                                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                                    <span>marcos.lopo@mabbix.com.br</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                                  </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer" id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="https://i.ibb.co/RT1wFfLF/1-2-logo-branca-sem-funcdo-1.png" alt="Mabbix Logo Branca">
+                    <p>Transformando a TI das empresas com soluções inovadoras e eficientes em cloud, segurança e infraestrutura.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/mabbixsolucoes" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/mabbixsolucoes/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/5562996060528" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Serviços</h4>
+                    <ul>
+ <li><a href="#servicos">Servidor em Nuvem</a></li>
+                        <li><a href="#servicos">Backup em Nuvem</a></li>
+                        <li><a href="#servicos">Disaster Recovery</a></li>
+                        <li><a href="#servicos">Suporte Mikrotik</a></li>
+                        <li><a href="#servicos">HelpDesk</a></li>
+                        <li><a href="#servicos">Hotspot Wi-Fi</a></li>
+                        <li><a href="#servicos">Monitoramento TI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="#sobre">Sobre a Mabbix</a></li>
+                        <li><a href="#porque">Porque a Mabbix?</a></li>
+                        <li><a href="#clientes">Clientes</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><a href="tel:+5562996060528"><i class="fas fa-phone"></i> +55 (62) 9 9606-0528</a></li>
+                        <li><a href="https://wa.me/5562996060528" target="_blank"><i class="fab fa-whatsapp"></i> (62) 9 9606-0528</a></li>
+                        <li><a href="mailto:marcos.lopo@mabbix.com.br"><i class="fas fa-envelope"></i> marcos.lopo@mabbix.com.br</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Mabbix Tecnologia. Todos os direitos reservados.</p>
+                <div>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Política de Privacidade</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="sticky-contact-bar" id="sticky-contact-bar">
+        <div class="container">
+            <div class="contact-bar-item text-only">
+                <a href="#contato">
+                                        <span>Fale com<br>  a gente</span>
+                </a>
+            </div>
+            <div class="contact-bar-item">
+                <a href="#"> 
+                    <i class="fas fa-headset"></i>
+                    <span>Suporte</span>
+                </a>
+         s   </div>
+            <div class="contact-bar-item whatsapp-btn">
+                <a href="https://wa.me/5562996060528" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- 1. Menu Hamburger (LÓGICA ATUALIZADA) ---
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const closeBtn = document.getElementById('mobile-menu-close');
+            const overlay = document.getElementById('menu-overlay');
+            const hamburgerIcon = hamburgerBtn.querySelector('i');
+
+            function openMenu() {
+                mobileMenu.classList.add('active');
+                overlay.classList.add('active');
+                hamburgerIcon.classList.remove('fa-bars');
+                hamburgerIcon.classList.add('fa-times');
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                hamburgerIcon.classList.remove('fa-times');
+                hamburgerIcon.classList.add('fa-bars');
+            }
+
+            hamburgerBtn.addEventListener('click', () => {
+                if (mobileMenu.classList.contains('active')) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            // Adiciona ouvintes para fechar
+            closeBtn.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', closeMenu);
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+            // --- Fim da Lógica do Menu ---
+
+
+            // --- 2. Funcionalidade das Abas (Soluções) ---
+            const tabsContainer = document.querySelector('.tabs');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            if (tabsContainer) { // Adicionando uma verificação
+                tabsContainer.addEventListener('click', (e) => {
+                    // Garante que clicou no botão, não no container
+                    const clickedButton = e.target.closest('.tab-btn');
+                    if (!clickedButton) return;
+
+                    // Remove 'active' de todos
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabPanels.forEach(panel => panel.classList.remove('active'));
+
+                    // Adiciona 'active' ao clicado
+                    clickedButton.classList.add('active');
+                    const tabId = clickedButton.dataset.tab;
+                    const targetPanel = document.getElementById('tab-' + tabId);
+                    if (targetPanel) {
+                        targetPanel.classList.add('active');
+                    }
+                });
+            }
+
+
+            // --- 3. Sticky Tabs (Abas Flutuantes) ---
+            const tabsElement = document.getElementById('tabs-container');
+            const header = document.querySelector('.sticky-header');
+            const solucoesSection = document.getElementById('solucoes');
+            const tabContent = document.querySelector('.tab-content');
+
+            // Verifica se os elementos existem antes de adicionar lógica
+            if (tabsElement && header && solucoesSection && tabContent) { 
+                let tabsOffset, headerHeight, tabsHeight, sectionHeight, sectionOffsetTop;
+
+                // Função para recalcular todas as dimensões
+                function updateDimensions() {
+                    tabsOffset = tabsElement.offsetTop;
+                    headerHeight = header.offsetHeight;
+                    tabsHeight = tabsElement.offsetHeight;
+                    sectionOffsetTop = solucoesSection.offsetTop;
+                    sectionHeight = solucoesSection.offsetHeight;
+                }
+
+                updateDimensions(); // Calcula na primeira vez
+
+                // Recalcula em redimensionamento
+                window.addEventListener('resize', updateDimensions);
+
+                window.addEventListener('scroll', () => {
+                    const scrollPosition = window.scrollY;
+                    
+                    // Posição para "grudar"
+                    const stickyPoint = tabsOffset - headerHeight;
+                    
+                    // Posição para "soltar" (fim da seção)
+                    const endPoint = (sectionOffsetTop + sectionHeight) - tabsHeight - headerHeight;
+
+                    // CONDIÇÃO ATUALIZADA:
+                    if (scrollPosition >= stickyPoint && scrollPosition < endPoint) {
+                        tabsElement.classList.add('sticky');
+                        tabsElement.style.top = headerHeight + 'px';
+                        tabContent.style.paddingTop = tabsHeight + 'px';
+                    } else {
+                        tabsElement.classList.remove('sticky');
+                        tabsElement.style.top = '0';
+                        tabContent.style.paddingTop = '0';
+                    }
+                });
+            }
+
+
+            // --- 4. Barra de Contato Flutuante (Esconder no Rodapé) ---
+            const stickyContactBar = document.getElementById('sticky-contact-bar');
+            const mainFooter = document.getElementById('main-footer');
+
+            if (stickyContactBar && mainFooter) { // Verifica se existem
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach(entry => {
+                            // Se o rodapé estiver visível (intersecting)...
+                            if (entry.isIntersecting) {
+                                stickyContactBar.classList.add('hidden'); // Esconde a barra
+                            } else {
+                                stickyContactBar.classList.remove('hidden'); // Mostra a barra
+                            }
+                        });
+                    },
+                    { threshold: 0.1 } // Ativa quando 10% do rodapé estiver visível
+                );
+
+                // Inicia a observação do rodapé
+                observer.observe(mainFooter);
+            }
+            
+                        // --- 5. Efeito "Scroll Reveal" (NOVO) ---
+            
+            // Configura o "Olho" (Observer)
+            const observerOptions = {
+                root: null, // Observa em relação ao viewport
+                rootMargin: '0px',
+                threshold: 0.1 // Ativa quando 10% do item estiver visível
+       };
+
+            // Função que é chamada quando um item entra na tela
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Adiciona a classe que ativa a animação CSS
+                        entry.target.classList.add('is-visible');
+                        // Para de observar o item (anima só uma vez)
+                        observer.unobserve(entry.target);
+
+                    }
+                });
+            };
+
+            // Cria o "Olho"
+            const scrollObserver = new IntersectionObserver(observerCallback, observerOptions);
+
+            // --- APLICAÇÃO DOS EFEITOS ---
+
+            // 1. Efeito Global (Surgir de baixo)
+            const fadeUpElements = document.querySelectorAll(
+                'h2, .subtitle, .about-text, .service-card, .why-grid, .logo-carousel, .contact-grid, .footer-grid'
+            );
+            
+            // 2. Efeito Específico (Surgir da direita)
+            const slideRightElements = document.querySelectorAll(
+                '.stat-card, .solution-card'
+            );
+
+            // 3. Adiciona as classes e começa a observar
+            fadeUpElements.forEach(el => {
+                el.classList.add('reveal-on-scroll');
+                scrollObserver.observe(el);
+            });
+
+            slideRightElements.forEach(el => {
+           el.classList.add('reveal-on-scroll', 'reveal-from-right');
+                scrollObserver.observe(el);
+            });
+
+            // 4. Efeito de "escadinha" (Stagger) para os cards
+     const staggerGroups = [
+                document.querySelectorAll('.stats-cards .stat-card'),
+                document.querySelectorAll('.solution-grid .solution-card')
+            ];
+
+            staggerGroups.forEach(group => {
+           group.forEach((item, index) => {
+                    // Aumenta o delay em 100ms para cada item
+                    item.style.transitionDelay = `${index * 100}ms`;
+                });
+});
+});
+              </script>
+
+
+
+    
+</body>
+</html>
+
+
